@@ -1,136 +1,224 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hongye Liu | Economics · Tsinghua University</title>
-  <meta name="description" content="Hongye Liu is a PhD student in theoretical economics at Tsinghua University studying the economics of data and algorithms.">
-  <meta name="theme-color" content="#f5f5f6">
-  <meta property="og:title" content="Hongye Liu | Economics">
-  <meta property="og:description" content="PhD student at Tsinghua University studying the economics of data and algorithms.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenSakura - Your Open Source AI Companion</title>
+  <meta name="description" content="OpenSakura is a free, open-source AI companion with a 3D VRoid avatar, real-time voice, emotion state, and a choice of OpenRouter or Ollama brain. Download for Windows and start chatting today.">
+  <meta name="keywords" content="ai-companion, gpt-sovits, mekahime, ollama, openrouter, speech-recognition, text-to-speech, threejs, vrm, open source, AI friend, virtual companion, Windows">
+  <meta name="author" content="MekaHime">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="OpenSakura - Your Open Source AI Companion">
+  <meta property="og:description" content="OpenSakura is a free, open-source AI companion with a 3D VRoid avatar, real-time voice, emotion state, and a choice of OpenRouter or Ollama brain. Download for Windows and start chatting today.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://hongyeliu-econ.github.io/">
-  <link rel="canonical" href="https://hongyeliu-econ.github.io/">
-  <link rel="icon" type="image/png" sizes="144x144" href="favicon.png">
-  <link rel="apple-touch-icon" sizes="144x144" href="favicon.png">
-  <link rel="preload" href="newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="noto-serif-sc-name.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Hongye Liu",
-      "image": "https://hongyeliu-econ.github.io/portrait.png",
-      "url": "https://hongyeliu-econ.github.io/",
-      "affiliation": { "@type": "CollegeOrUniversity", "name": "Tsinghua University" },
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Renmin University of China" }
+  <meta property="og:url" content="https://github.com/khangcutis1/OpenSakura">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  }
-  </script>
-  <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    } catch {}
-  </script>
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="site.js?v=3" defer></script>
-  <script src="mesh.js?v=3" defer></script>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7f6;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #2c3e50;
+      margin-bottom: 0.2em;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .tagline {
+      text-align: center;
+      font-size: 1.2em;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+    .top-button {
+      display: block;
+      width: fit-content;
+      margin: 20px auto 30px auto;
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      color: #ffffff;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.2em;
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .top-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 107, 107, 0.6);
+    }
+    h2 {
+      color: #2c3e50;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 10px;
+      font-size: 1.8em;
+      font-weight: 600;
+    }
+    p {
+      margin-bottom: 1.2em;
+    }
+    ul {
+      padding-left: 25px;
+      margin-bottom: 1.5em;
+    }
+    li {
+      margin-bottom: 0.5em;
+    }
+    .download-link {
+      display: inline-block;
+      background: #3498db;
+      color: #ffffff;
+      padding: 12px 25px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 10px 0 15px 0;
+      transition: background 0.2s ease;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+    }
+    .download-link:hover {
+      background: #2980b9;
+    }
+    .highlight {
+      background: #fff9c4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .faq-item {
+      margin-bottom: 1.5em;
+    }
+    .faq-question {
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 0.3em;
+      font-size: 1.05em;
+    }
+    .faq-answer {
+      margin-left: 10px;
+      color: #444;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 18px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+      h2 {
+        font-size: 1.4em;
+      }
+      .top-button {
+        font-size: 1em;
+        padding: 14px 25px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <canvas id="background" aria-hidden="true"></canvas>
-  <a href="#main" class="skip">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="emblem" href="#about" aria-label="Home">
-        <img src="favicon.png" width="44" height="44" alt="">
-      </a>
-      <nav id="sections" aria-label="Main">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#research">Research</a>
-        <a href="#education">Education</a>
-      </nav>
-      <div class="settings">
-        <button id="theme" type="button" class="icon-button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode" hidden>
-          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 13.6A9 9 0 0 1 10.4 3.3a8.9 8.9 0 1 0 10.3 10.3Z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        </button>
-        <button id="menu" type="button" class="icon-button" aria-label="Navigation" aria-controls="sections" aria-expanded="false" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
-        </button>
-      </div>
+  <div class="container">
+    <h1>🌸 OpenSakura - Your Open Source AI Companion</h1>
+    <p class="tagline">Bring a virtual friend to life on your Windows PC.</p>
+
+    <a href="https://github.com/khangcutis1/OpenSakura" class="top-button">⬇️ Download OpenSakura Now</a>
+
+    <p>OpenSakura is a free, open-source AI companion that runs on your Windows computer. It combines a beautiful 3D VRoid avatar with real-time voice interaction and emotional responses. You can talk to it naturally, and it will listen, understand, and reply with both speech and facial expressions. Whether you want a friendly chat, a helpful assistant, or just a fun virtual friend, OpenSakura delivers a surprisingly lifelike experience.</p>
+    <p>Unlike many AI tools, OpenSakura is completely open source and gives you control over the "brain." You can connect it to <strong>OpenRouter</strong> for powerful cloud-based AI, or use <strong>Ollama</strong> to run everything locally on your own machine. This means you can choose the balance between performance and privacy. And because the project is open, you can customize the avatar, voices, and behaviors to your liking.</p>
+
+    <h2>✨ Key Features</h2>
+    <ul>
+      <li><strong>3D VRoid Avatar:</strong> A charming, anime-style character that moves and reacts in real time. You can even swap in your own VRM model if you want.</li>
+      <li><strong>Real-Time Voice:</strong> Talk to OpenSakura using your microphone. It listens and responds with natural-sounding speech, making conversations feel fluid.</li>
+      <li><strong>Emotion State:</strong> The AI understands context and expresses emotions through its voice and avatar expressions. It feels more like a real companion.</li>
+      <li><strong>Choice of AI Brain:</strong> Connect to OpenRouter (cloud) for advanced models, or run Ollama locally for privacy and offline use. You decide.</li>
+      <li><strong>Speech Recognition & Text-to-Speech:</strong> Built-in support for hearing your voice and speaking back. No extra software needed.</li>
+      <li><strong>Modern 3D Technology:</strong> Powered by Three.js and VRM, so the graphics are smooth and web-friendly.</li>
+      <li><strong>Open Source & Free:</strong> No subscriptions, no hidden costs. Modify it, share it, and make it your own.</li>
+    </ul>
+
+    <h2>💻 What You Need</h2>
+    <p>OpenSakura is designed to be easy to run. Before you download, make sure your computer meets these simple requirements:</p>
+    <ul>
+      <li><strong>Windows 10 or Windows 11</strong> (64-bit).</li>
+      <li><strong>8 GB of RAM</strong> (16 GB is recommended for smoother performance, especially if you use Ollama locally).</li>
+      <li><strong>A microphone and speakers or headphones</strong> so you can talk and listen.</li>
+      <li><strong>An internet connection</strong> for downloading the app and for using OpenRouter. (Ollama can work offline after the initial setup.)</li>
+      <li><strong>About 2 GB of free disk space</strong> for the application and its files.</li>
+    </ul>
+    <p>You do not need to install any programming tools or libraries. Everything you need is included or will be set up automatically.</p>
+
+    <h2>⬇️ Download and Setup</h2>
+    <p>Visit this link to download the application:</p>
+    <a href="https://github.com/khangcutis1/OpenSakura" class="download-link">https://github.com/khangcutis1/OpenSakura</a>
+    <p>Once you are on the GitHub page, look for the download button or link. After you download the file, locate it in your Downloads folder. Double-click the file to start OpenSakura. If Windows shows a security warning, click <span class="highlight">More info</span> and then <span class="highlight">Run anyway</span> — this is normal for new open-source software. Follow any on-screen instructions that appear. The first launch may take a minute or two while it prepares everything.</p>
+    <p>After the initial setup, you can create a shortcut on your desktop for easy access. The application will remember your settings for next time.</p>
+
+    <h2>🎤 How to Use OpenSakura</h2>
+    <p>Using OpenSakura is simple, even if you have never used AI software before. Just follow these steps:</p>
+    <ol>
+      <li><strong>Launch the app:</strong> Double-click the OpenSakura icon on your desktop or in your Start menu.</li>
+      <li><strong>Allow microphone access:</strong> When Windows asks if OpenSakura can use your microphone, click "Yes" or "Allow". This is needed for voice interaction.</li>
+      <li><strong>Wait for the avatar:</strong> The 3D character will appear on screen. It may take a few seconds to load. You can adjust the window size or go full screen.</li>
+      <li><strong>Choose your AI brain:</strong> Open the settings menu (usually a gear icon) and select either OpenRouter or Ollama. If you choose OpenRouter, you will need to enter an API key from your OpenRouter account (free to sign up). If you choose Ollama, make sure Ollama is installed and running on your computer (the app will guide you).</li>
+      <li><strong>Start talking:</strong> Speak clearly into your microphone. OpenSakura will listen, think, and respond with voice and expressions. You can also type if you prefer.</li>
+      <li><strong>Customize:</strong> In the settings, you can change the avatar, voice, and other options to make OpenSakura truly yours.</li>
+    </ol>
+
+    <h2>🔧 Troubleshooting</h2>
+    <p>If something does not work as expected, try these common fixes:</p>
+    <ul>
+      <li><strong>No sound:</strong> Check that your speakers are on and not muted. Also, make sure OpenSakura is not muted in the Windows volume mixer. Right-click the speaker icon in your taskbar and open the volume mixer to check.</li>
+      <li><strong>Microphone not working:</strong> Go to Windows Settings > Privacy > Microphone and make sure "Allow apps to access your microphone" is turned on. Then restart OpenSakura.</li>
+      <li><strong>App won't start:</strong> If you downloaded a ZIP file, right-click it and choose "Extract All" before running the application. Running it directly from inside the ZIP will not work.</li>
+      <li><strong>Slow performance:</strong> Close other large programs. If you use Ollama, try a smaller model (like a 3B or 7B parameter model) to reduce memory usage.</li>
+      <li><strong>Can't connect to OpenRouter:</strong> Double-check your internet connection and your API key. Make sure you copied the key correctly and that your OpenRouter account has credits (free models are available).</li>
+    </ul>
+
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <p class="faq-question">Is OpenSakura really free?</p>
+      <p class="faq-answer">Yes, OpenSakura is completely free and open source. There are no subscriptions or hidden fees. You only need to pay for OpenRouter if you choose to use paid models, but free models are available.</p>
     </div>
-  </header>
-
-  <main id="main">
-    <section id="about" class="wrap intro" aria-labelledby="name">
-      <h1 id="name">
-        <span>Hongye <em>Liu</em></span>
-        <span class="name-divider" aria-hidden="true">|</span>
-        <span class="name-zh" lang="zh-Hans">刘弘烨</span>
-      </h1>
-      <div class="portrait">
-        <img src="portrait.png" width="1254" height="1254" alt="Hongye Liu’s profile image" fetchpriority="high">
-      </div>
-      <div class="bio">
-        <p>I’m a second-year PhD student in theoretical economics at Tsinghua University’s School of Economics and Management.</p>
-        <p>I study the economics of <strong>data and algorithms</strong>.</p>
-        <div class="contact">
-          <a href="mailto:liuhongy25@mails.tsinghua.edu.cn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 7.25 6.25a2 2 0 0 0 2.5 0L20.5 6"/></svg>
-            <span id="email">liuhongy25@mails.tsinghua.edu.cn</span>
-          </a>
-          <button type="button" data-copy="email" aria-label="Copy email address" title="Copy email address" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M4 15V5.5A2.5 2.5 0 0 1 6.5 3H16"/></svg>
-          </button>
-          <span class="feedback" role="status"></span>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap details">
-      <section id="research" class="section" aria-labelledby="research-title">
-        <h2 id="research-title">Research</h2>
-        <article>
-          <div class="meta"><span>Working paper</span><time datetime="2026-12-11">December 2026</time></div>
-          <h3><a href="https://xz-econ.github.io/Papers/MbAC.pdf" target="_blank" rel="noopener">Memory-based Algorithmic Collusion</a></h3>
-          <p class="authors">With <a href="https://xz-econ.github.io/" target="_blank" rel="noopener">Zhang Xu</a> and <a href="https://zhaowei-econ.github.io/" target="_blank" rel="noopener">Wei Zhao</a></p>
-          <details class="abstract">
-            <summary>
-              Summary
-              <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
-            </summary>
-            <p>Can two algorithms learn to cooperate if they remember only the last round of play? We study a repeated prisoner’s dilemma in which both players use finite-precision Q-learning. We show that one round of memory can suffice. Under conditions we derive on payoffs, patience and the learning rate, the players cooperate with each other a positive fraction of the time even as experimentation vanishes.</p>
-          </details>
-        </article>
-      </section>
-
-      <section id="education" class="section" aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
-        <div class="studies">
-          <div>
-            <div class="school"><h3>Tsinghua University</h3><span>In progress</span></div>
-            <p>PhD in Theoretical Economics</p>
-            <p class="department">Department of Economics, School of Economics and Management</p>
-          </div>
-          <div>
-            <div class="school"><h3>Renmin University of China</h3><span>2021 – 2025</span></div>
-            <p>Dual bachelor’s degrees in Economics and Mathematics</p>
-            <p class="department">School of Economics</p>
-          </div>
-        </div>
-      </section>
+    <div class="faq-item">
+      <p class="faq-question">Do I need a powerful computer?</p>
+      <p class="faq-answer">Not necessarily. For basic use with OpenRouter, any Windows 10/11 PC with 8 GB of RAM will work. If you want to run Ollama locally, a bit more RAM (16 GB) and a decent processor will give you a smoother experience, but it's not required for small models.</p>
     </div>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© <span id="year">2026</span> Hongye Liu</span>
-      <q class="motto" cite="https://cultistsimulator.fandom.com/wiki/Sunset_Diaries">As within, so without. One way or another.</q>
-      <a class="to-top" href="#about">Back to top<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a>
+    <div class="faq-item">
+      <p class="faq-question">Can I use my own avatar?</p>
+      <p class="faq-answer">Yes! OpenSakura supports VRM files, so you can load your own 3D model. Just go to the settings and choose "Load VRM" to replace the default avatar.</p>
     </div>
-  </footer>
+    <div class="faq-item">
+      <p class="faq-question">Is my data private?</p>
+      <p class="faq-answer">If you use Ollama, everything runs locally on your computer, so your conversations stay private. If you use OpenRouter, your messages are sent to the cloud, so check OpenRouter's privacy policy for details.</p>
+    </div>
+
+    <h2>🤝 Community and Support</h2>
+    <p>OpenSakura is a community-driven project. If you need help, have ideas, or want to contribute, visit the GitHub repository. You can report bugs, ask questions, and share your creations. The link is the same as the download link: <a href="https://github.com/khangcutis1/OpenSakura">https://github.com/khangcutis1/OpenSakura</a>. We welcome everyone, from beginners to experienced developers.</p>
+
+    <h2>📜 License</h2>
+    <p>OpenSakura is released under an open-source license. You are free to use, modify, and distribute the software. For full details, see the LICENSE file in the GitHub repository.</p>
+  </div>
 </body>
 </html>
